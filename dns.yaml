@@ -1,0 +1,54 @@
+dns:
+  enable: true
+  cache-algorithm: arc
+  ipv6: false
+  use-hosts: true
+  use-system-hosts: false
+  enhanced-mode: fake-ip
+  fake-ip-ttl: 1
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter-mode: blacklist
+  
+  default-nameserver:
+    - 119.29.29.29
+    - 223.5.5.5
+    - 101.226.4.6
+
+  nameserver:
+    - "https://8.8.8.8/dns-query#国外流量&ecs=120.76.0.0/14&ecs-override=true"
+    - "https://dns.google/dns-query#国外流量&ecs=120.76.0.0/14&ecs-override=true"
+
+  direct-nameserver:
+    - "https://dns.alidns.com/dns-query"
+    - "https://doh.pub/dns-query"
+
+  proxy-server-nameserver:
+    - "https://dns.alidns.com/dns-query"
+    - "https://doh.pub/dns-query"
+
+  nameserver-policy:
+    "rule-set:China,Private,Provider_direct,MicrosoftCN,AppleCN,fakeipfilter_cn":
+      - "https://dns.alidns.com/dns-query#disable-qtype-65=true"
+      - "https://doh.pub/dns-query#disable-qtype-65=true"
+
+    "rule-set:fakeipfilter_!cn":
+      - "https://8.8.8.8/dns-query#国外流量&disable-qtype-65=true"
+      - "https://dns.google/dns-query#国外流量&disable-qtype-65=true"
+
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+
+  fake-ip-filter:
+    - rule-set:fakeipfilter_cn
+    - rule-set:fakeipfilter_!cn
+    - rule-set:Private
+    #- rule-set:China
+    #- +.miwifi.com
+    #- +.docker.io
+    #- +.market.xiaomi.com
+    #- +.push.apple.com
+
+  fallback:
+    - "https://8.8.8.8/dns-query#国外流量"
+    - "https://dns.google/dns-query#国外流量"
